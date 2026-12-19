@@ -4,6 +4,7 @@ import android.content.ContentValues
 import android.content.Context
 import android.database.sqlite.SQLiteDatabase
 import android.database.sqlite.SQLiteOpenHelper
+import br.edu.utfpr.boraratear.model.Despesa
 
 class BancoDadosHelper(context: Context) :
     SQLiteOpenHelper(context, "Boraratear.db", null, 2) {
@@ -160,5 +161,43 @@ class BancoDadosHelper(context: Context) :
         )
 
         return resultado != -1L
+    }
+
+    // Recupera todas as despesas cadastradas
+    fun buscarDespesas(): List<Despesa> {
+
+        val lista = mutableListOf<Despesa>()
+
+        val cursor = readableDatabase.rawQuery(
+            """
+        SELECT valor, compartilhada, pessoaPagadora
+        FROM $TABELA_DESPESAS
+        """.trimIndent(),
+            null
+        )
+
+        while (cursor.moveToNext()) {
+
+            val valor = cursor.getDouble(0)
+            val compartilhada = cursor.getInt(1) == 1
+
+            val pessoaPagadora = if (cursor.isNull(2)) {
+                null
+            } else {
+                cursor.getString(2)
+            }
+
+            lista.add(
+                Despesa(
+                    valor = valor,
+                    compartilhada = compartilhada,
+                    pessoaPagadora = pessoaPagadora
+                )
+            )
+        }
+
+        cursor.close()
+
+        return lista
     }
 }
