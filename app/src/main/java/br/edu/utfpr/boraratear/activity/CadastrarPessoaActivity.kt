@@ -9,7 +9,7 @@ import android.widget.Button
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import br.edu.utfpr.boraratear.R
-import br.edu.utfpr.boraratear.model.BancoDadosHelper
+import br.edu.utfpr.model.boraratear.BancoDadosHelper
 
 class CadastrarPessoaActivity : AppCompatActivity() {
 

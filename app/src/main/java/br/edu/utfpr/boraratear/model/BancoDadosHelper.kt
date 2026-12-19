@@ -1,4 +1,4 @@
-package br.edu.utfpr.boraratear.model
+package br.edu.utfpr.model.boraratear
 
 import android.content.ContentValues
 import android.content.Context
@@ -6,34 +6,45 @@ import android.database.sqlite.SQLiteDatabase
 import android.database.sqlite.SQLiteOpenHelper
 
 class BancoDadosHelper(context: Context) :
-    SQLiteOpenHelper(context, "Boraratear.db", null, 1) {
+    SQLiteOpenHelper(context, "Boraratear.db", null, 2) {
 
     companion object {
         const val TABELA_TODAS = "todasAsPessoas"
         const val TABELA_RATEIO = "pessoaParaRatear"
+        const val TABELA_DESPESAS = "Despesas"
+
         const val COLUNA_ID = "id"
         const val COLUNA_NOME = "nome"
     }
 
     override fun onCreate(db: SQLiteDatabase) {
 
-        db.execSQL(
-            """
+        db.execSQL("""
             CREATE TABLE $TABELA_TODAS (
                 $COLUNA_ID INTEGER PRIMARY KEY AUTOINCREMENT,
                 $COLUNA_NOME TEXT NOT NULL COLLATE NOCASE UNIQUE
             )
-        """
-        )
+        """)
 
-        db.execSQL(
-            """
+        db.execSQL("""
             CREATE TABLE $TABELA_RATEIO (
                 $COLUNA_ID INTEGER PRIMARY KEY AUTOINCREMENT,
                 $COLUNA_NOME TEXT NOT NULL COLLATE NOCASE UNIQUE
             )
-        """
-        )
+        """)
+
+        criarTabelaDespesas(db)
+    }
+
+    private fun criarTabelaDespesas(db: SQLiteDatabase) {
+        db.execSQL("""
+            CREATE TABLE $TABELA_DESPESAS (
+                $COLUNA_ID INTEGER PRIMARY KEY AUTOINCREMENT,
+                valor REAL NOT NULL,
+                compartilhada INTEGER NOT NULL,
+                pessoaPagadora TEXT
+            )
+        """)
     }
 
     override fun onUpgrade(
@@ -41,16 +52,16 @@ class BancoDadosHelper(context: Context) :
         oldVersion: Int,
         newVersion: Int
     ) {
-        // Atualizações futuras do banco de dados.
+        if (oldVersion < 2) {
+            criarTabelaDespesas(db)
+        }
     }
 
     fun buscarPessoas(nome: String): List<String> {
 
         val lista = mutableListOf<String>()
 
-        val db = readableDatabase
-
-        val cursor = db.rawQuery(
+        val cursor = readableDatabase.rawQuery(
             """
             SELECT $COLUNA_NOME
             FROM $TABELA_TODAS
@@ -80,7 +91,6 @@ class BancoDadosHelper(context: Context) :
         db.beginTransaction()
 
         try {
-
             db.insertWithOnConflict(
                 TABELA_TODAS,
                 null,
@@ -102,5 +112,53 @@ class BancoDadosHelper(context: Context) :
         } finally {
             db.endTransaction()
         }
+    }
+
+    fun buscarPessoasParaRatear(): List<String> {
+
+        val lista = mutableListOf<String>()
+
+        val cursor = readableDatabase.rawQuery(
+            """
+            SELECT $COLUNA_NOME
+            FROM $TABELA_RATEIO
+            ORDER BY $COLUNA_NOME
+            """.trimIndent(),
+            null
+        )
+
+        while (cursor.moveToNext()) {
+            lista.add(cursor.getString(0))
+        }
+
+        cursor.close()
+
+        return lista
+    }
+
+    fun adicionarDespesa(
+        valor: Double,
+        compartilhada: Boolean,
+        pessoaPagadora: String?
+    ): Boolean {
+
+        val valores = ContentValues().apply {
+            put("valor", valor)
+            put("compartilhada", if (compartilhada) 1 else 0)
+
+            if (compartilhada) {
+                putNull("pessoaPagadora")
+            } else {
+                put("pessoaPagadora", pessoaPagadora)
+            }
+        }
+
+        val resultado = writableDatabase.insert(
+            TABELA_DESPESAS,
+            null,
+            valores
+        )
+
+        return resultado != -1L
     }
 }

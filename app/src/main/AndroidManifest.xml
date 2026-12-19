@@ -23,6 +23,9 @@
         <activity
             android:name=".activity.CadastrarPessoaActivity"
             android:exported="false" />
+        <activity
+            android:name=".activity.LancaDespesaActivity"
+            android:exported="false" />
     </application>
 
 </manifest>
