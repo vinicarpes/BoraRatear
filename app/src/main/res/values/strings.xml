@@ -1,3 +1,14 @@
 <resources>
     <string name="app_name">BoraRatear</string>
+    <string name="nome">Nome:</string>
+    <string name="digite_o_nome">Digite o nome</string>
+    <string name="cadastrar">Cadastrar</string>
+    <string name="valor">Valor:</string>
+    <string name="zero">0,00</string>
+    <string name="despesa_compartilhada">Despesa Compartilhada</string>
+    <string name="quem_paga">Quem Paga:</string>
+    <string name="adicionar_despesa">Adicionar Despesa</string>
+    <string name="cadastro_de_pessoas">Cadastro de Pessoas</string>
+    <string name="lancar_despesas">Lançar Despesas</string>
+    <string name="ratear_conta">Ratear Conta</string>
 </resources>

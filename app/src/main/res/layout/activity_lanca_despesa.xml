@@ -4,68 +4,83 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:padding="20dp">
+    android:background="#F4F6FA"
+    android:padding="24dp">
 
     <TextView
         android:id="@+id/txtValor"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Valor:"
+        android:text="@string/valor"
+        android:textColor="#263238"
         android:textSize="16sp"
+        android:textStyle="bold"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintStart_toStartOf="parent" />
 
     <EditText
         android:id="@+id/edtValor"
         android:layout_width="0dp"
-        android:layout_height="48dp"
+        android:layout_height="52dp"
         android:inputType="numberDecimal"
-        android:hint="0,00"
-        android:padding="8dp"
+        android:hint="@string/zero"
+        android:textColor="#263238"
+        android:textColorHint="#9E9E9E"
+        android:background="@drawable/bg_input"
+        android:paddingHorizontal="14dp"
+        android:paddingVertical="8dp"
+        android:layout_marginTop="8dp"
         app:layout_constraintTop_toBottomOf="@id/txtValor"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        android:layout_marginTop="8dp" />
+        app:layout_constraintEnd_toEndOf="parent" />
 
     <CheckBox
         android:id="@+id/chkDespesaCompartilhada"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Despesa Compartilhada"
+        android:text="@string/despesa_compartilhada"
+        android:textColor="#263238"
         android:textSize="16sp"
+        android:layout_marginTop="18dp"
         app:layout_constraintTop_toBottomOf="@id/edtValor"
-        app:layout_constraintStart_toStartOf="parent"
-        android:layout_marginTop="12dp" />
+        app:layout_constraintStart_toStartOf="parent" />
 
     <TextView
         android:id="@+id/txtQuemPaga"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Quem Paga:"
+        android:text="@string/quem_paga"
+        android:textColor="#263238"
         android:textSize="16sp"
+        android:textStyle="bold"
+        android:layout_marginTop="18dp"
         app:layout_constraintTop_toBottomOf="@id/chkDespesaCompartilhada"
-        app:layout_constraintStart_toStartOf="parent"
-        android:layout_marginTop="12dp" />
+        app:layout_constraintStart_toStartOf="parent" />
 
     <Spinner
         android:id="@+id/spnQuemPaga"
         android:layout_width="0dp"
-        android:layout_height="48dp"
+        android:layout_height="52dp"
+        android:background="@drawable/bg_input"
+        android:paddingHorizontal="10dp"
+        android:layout_marginTop="8dp"
         app:layout_constraintTop_toBottomOf="@id/txtQuemPaga"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        android:layout_marginTop="8dp" />
+        app:layout_constraintEnd_toEndOf="parent" />
 
     <Button
         android:id="@+id/btnAdicionarDespesa"
-        android:layout_width="260dp"
-        android:layout_height="55dp"
-        android:text="Adicionar Despesa"
+        android:layout_width="0dp"
+        android:layout_height="56dp"
+        android:text="@string/adicionar_despesa"
+        android:textColor="#FFFFFF"
         android:textSize="16sp"
-        android:gravity="start|center_vertical"
-        android:paddingStart="8dp"
+        android:textStyle="bold"
+        android:backgroundTint="#21875A"
+        android:layout_marginTop="28dp"
+        app:cornerRadius="12dp"
         app:layout_constraintTop_toBottomOf="@id/spnQuemPaga"
         app:layout_constraintStart_toStartOf="parent"
-        android:layout_marginTop="20dp" />
+        app:layout_constraintEnd_toEndOf="parent" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>
